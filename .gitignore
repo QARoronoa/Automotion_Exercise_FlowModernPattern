@@ -1,0 +1,22 @@
+# Cache
+__pycache__/
+.pytest_cache/
+*.pyc
+ 
+# IDE
+.vscode/
+ 
+# Environnement virtuel
+venv/
+.venv/
+ 
+# Rapports
+reports/
+ 
+# Données sensibles
+.env
+credentials.json
+ 
+# Fichiers système
+.DS_Store
+Thumbs.db
