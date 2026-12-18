@@ -20,3 +20,6 @@ credentials.json
 # Fichiers système
 .DS_Store
 Thumbs.db
+
+# Identifiants de connexion
+credentials.json
