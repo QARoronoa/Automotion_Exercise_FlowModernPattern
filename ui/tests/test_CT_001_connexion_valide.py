@@ -1,15 +1,16 @@
 import allure
-from playwright.sync_api import Page, expect
 from components.header_components import HeaderComponent
 from flows.loginFlow import LoginFlow
-from pages.LoginPage import LoginPage
 
-def test_connexion_valide(setup):
+
+
+def test_connexion_valide(setup, fill_credential):
     header_components = HeaderComponent(setup)
     login_flow = LoginFlow(setup)
 
     with allure.step("se connecter"):
-        login_flow.se_connecter(email="thierry52@example.net", password="test")
+        login_flow.se_connecter(email=fill_credential["valid_user"]["email"],
+                                 password=fill_credential["valid_user"]["password"])
 
     with allure.step("le bouton logout est visible"):
         header_components.vérifier_user_connecte()

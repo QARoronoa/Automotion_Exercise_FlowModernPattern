@@ -1,6 +1,7 @@
 import pytest
-
+import json
 from faker import Faker
+from pathlib import Path
 
 faker = Faker(locale='fr_FR')
 
@@ -12,3 +13,10 @@ def new_user():
         "email" : faker.email(),
         "password" : faker.password()
     }
+
+@pytest.fixture(scope="session")
+def fill_credential():
+    chemin = Path(__file__).parent/"core"/"data"/"credentials.json"
+    with open(chemin, "r") as file:
+        credentials = json.load(file)
+        return credentials
