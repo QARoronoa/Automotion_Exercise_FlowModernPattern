@@ -10,7 +10,7 @@ class ProductPage:
 
 #methodes
     def cliquer_sur_add_to_cart(self, article):
-        self.page.locator(".product-image-wrapper", has_text=article).get_by_text("Add to cart").click()
+        self.page.locator(".productinfo", has_text=article).get_by_text("Add to cart").click()
 
     def cliquer_sur_view_product(self,article):
         self.page.locator(".product-image-wrapper", has_text=article).get_by_role("link", name="View Product").click()

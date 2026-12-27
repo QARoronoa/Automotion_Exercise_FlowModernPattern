@@ -23,7 +23,7 @@ class CartPage:
         expect(self.message_panier_vide).to_be_visible()
 
     def verifier_quantite_article(self, article, quantite):
-        expect(self.page.locator("tr", has_text=article).locator(".disabled")).to_have_text(quantite)
+        expect(self.page.locator("tr", has_text=article).locator(".disabled")).to_have_text(str(quantite))
 
     def verifier_prix_total_article(self, article, prix_total):
         expect(self.page.locator("tr", has_text=article).locator(".cart_total_price")).to_have_text((f"Rs. {prix_total}"))

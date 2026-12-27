@@ -4,6 +4,10 @@ from components.CartModalComponent import CartModalComponent
 from pages.ProductPage import ProductPage
 from pages.CartPage import CartPage
 from pages.ProductDetailPage import ProductDetailPage
+import logging
+import allure
+
+logger = logging.getLogger(__name__)
 
 class CartFlow:
     def __init__(self, page: Page):
@@ -15,9 +19,12 @@ class CartFlow:
 
 
     def ajouter_produit_au_panier(self, article):
-        self.header_component.cliquer_sur_un_menu(" Products")
-        self.product_page.cliquer_sur_add_to_cart(article)
-        self.cart_modal_component.cliquer_sur_boutton_view_cart()
+        with allure.step(f"Ajout l'{article} au panier"):
+            self.header_component.cliquer_sur_un_menu(" Products")
+            self.product_page.cliquer_sur_add_to_cart(article)
+            self.cart_modal_component.cliquer_sur_boutton_view_cart()
+            logger.info(f"Ajout au panier : {article}")
+            
 
     def ajouter_produit_avec_quantite(self, article, quantite):
         self.header_component.cliquer_sur_un_menu(" Products")
